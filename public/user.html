@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terminal Digital | User Access</title>
+  <style>
+    /* Tema Warna Baru - Deep Blue & Sunset Orange */
+    :root {
+      --bg-body: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --accent-neon: #fb923c; /* Orange Sunset */
+      --accent-glow: #6366f1; /* Indigo Glow */
+      --danger: #ef4444;
+      --glass: rgba(255, 255, 255, 0.05);
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      margin: 0;
+      padding: 20px;
+      background-image: radial-gradient(circle at top right, #1e1b4b, transparent);
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding-top: 20px;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      background: linear-gradient(to right, #fb923c, #6366f1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 5px;
+    }
+
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .grid-layout { grid-template-columns: 1fr; }
+    }
+
+    .glass-card {
+      background: var(--card-bg);
+      border: 1px solid var(--glass);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; width: 4px; height: 100%;
+      background: var(--accent-neon);
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #94a3b8;
+      margin-bottom: 20px;
+    }
+
+    /* API Display Style */
+    .key-box {
+      background: #0f172a;
+      border-radius: 12px;
+      padding: 20px;
+      font-family: 'Fira Code', monospace;
+      font-size: 0.9rem;
+      color: var(--accent-glow);
+      border: 1px solid #334155;
+      word-break: break-all;
+      margin-bottom: 20px;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
+
+    /* Input Style */
+    .neon-input {
+      width: 100%;
+      background: #0f172a;
+      border: 2px solid #334155;
+      border-radius: 10px;
+      padding: 15px;
+      color: white;
+      font-size: 1rem;
+      transition: all 0.3s;
+      box-sizing: border-box;
+    }
+
+    .neon-input:focus {
+      outline: none;
+      border-color: var(--accent-glow);
+      box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+    }
+
+    /* Button Style */
+    .btn {
+      padding: 15px 25px;
+      border-radius: 10px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+    }
+
+    .btn-gen {
+      background: transparent;
+      border: 2px solid var(--accent-neon);
+      color: var(--accent-neon);
+    }
+
+    .btn-gen:hover {
+      background: var(--accent-neon);
+      color: white;
+      box-shadow: 0 0 20px rgba(251, 146, 60, 0.4);
+    }
+
+    .btn-main {
+      background: linear-gradient(45deg, var(--accent-glow), #818cf8);
+      color: white;
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .btn-main:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(99, 102, 241, 0.5);
+    }
+
+    /* List Jadwal Style */
+    #jadwalList {
+      margin-top: 30px;
+      padding: 0;
+    }
+
+    .bus-item {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid #334155;
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: slideUp 0.4s ease-out forwards;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .bus-info strong {
+      display: block;
+      font-size: 1.2rem;
+      color: var(--accent-neon);
+    }
+
+    .bus-info span {
+      color: #94a3b8;
+      font-size: 0.9rem;
+    }
+
+    .time-badge {
+      background: var(--accent-glow);
+      padding: 8px 15px;
+      border-radius: 8px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .logout-area {
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .btn-logout {
+      background: transparent;
+      color: #64748b;
+      border: 1px solid #334155;
+    }
+
+    .btn-logout:hover { color: var(--danger); border-color: var(--danger); }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Terminal Digital</h1>
+    <p>Sistem Akses Jadwal Bus Berbasis API Key</p>
+  </header>
+
+  <div class="grid-layout">
+    <div class="glass-card">
+      <h3>🔑 Token Generator</h3>
+      <div class="key-box" id="apiKey">********************************</div>
+      <button class="btn btn-gen" onclick="generateApiKey()">Generate New Token</button>
+      <p style="font-size: 0.8rem; color: #64748b; margin-top: 15px;">
+        *Gunakan token ini untuk melakukan request data ke server.
+      </p>
+    </div>
+
+    <div class="glass-card" style="border-left: 4px solid var(--accent-glow);">
+      <h3>📡 Fetch Engine</h3>
+      <input type="text" id="inputApiKey" class="neon-input" placeholder="Paste your API Key here...">
+      <button class="btn btn-main" onclick="loadJadwalByApiKey()">🚀 Ambil Data Jadwal</button>
+    </div>
+  </div>
+
+  <div id="resultContainer">
+    <div id="jadwalList">
+      </div>
+  </div>
+
+  <div class="logout-area">
+    <button class="btn btn-logout" onclick="logout()">Selesaikan Sesi (Logout)</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
